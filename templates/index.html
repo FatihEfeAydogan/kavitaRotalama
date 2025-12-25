@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>STL Analiz Aracı</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">STL Dosyası Yükle ve Analiz Et</h2>
+
+    <!-- Flask'ta /analyze route'una POST isteği atıyoruz -->
+    <form action="/analyze" method="post" enctype="multipart/form-data" class="p-4 shadow bg-white rounded">
+
+      <!-- Öğrenci ID -->
+     <div >
+        <label for="studentID" class="form-label"></label>
+        <input type="hidden" class="form-control" id="studentID" name="studentID" >
+      </div>
+
+      <!-- Öğrenci Adı -->
+      <div class="mb-3">
+        <label for="student_name" class="form-label">Öğrenci Adı</label>
+        <input type="text" class="form-control" id="student_name" name="student_name" placeholder="Adınızı giriniz" required>
+      </div>
+
+      <!-- Öğrenci Soyadı -->
+      <div class="mb-3">
+        <label for="student_lastname" class="form-label">Öğrenci Soyadı</label>
+        <input type="text" class="form-control" id="student_lastname" name="student_lastname" placeholder="Soyadınızı giriniz" required>
+      </div>
+
+    <!-- Öğrenci Numarası alanını ekleyin -->
+     <div class="mb-3">
+        <label for="student_no" class="form-label">Öğrenci Numarası</label>
+        <input type="text" class="form-control" id="student_no" name="student_no" placeholder="Numaranızı giriniz" required>
+      </div>
+
+      <!-- STL Dosyası -->
+      <div class="mb-3">
+        <label for="stl_file" class="form-label">STL Dosyası Seç</label>
+        <input type="file" class="form-control" name="stl_file" id="stl_file" accept=".stl" required>
+      </div>
+
+      <!-- Gönder Butonu -->
+      <button type="submit" class="btn btn-primary w-100">Yükle ve Analiz Et</button>
+
+    </form>
+  </div>
+</body>
+</html>
